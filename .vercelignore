@@ -1,0 +1,10 @@
+node_modules
+dist
+public/images
+server/data
+server/uploads
+.git
+.env
+.env.local
+.env.example
+supabase

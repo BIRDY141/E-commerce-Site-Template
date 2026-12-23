@@ -1,0 +1,10 @@
+node_modules
+dist
+.vercel
+public/images
+server/data/store.json
+server/data/*.tmp
+server/uploads/*
+.env
+.env.local
+.env.*.local
