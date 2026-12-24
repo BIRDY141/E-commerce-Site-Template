@@ -10,11 +10,15 @@
     --brand-border: #EFE0E4;
     --brand-text: #3F2B2F;
     --brand-text-muted: #6E5359;
+    --font-display: 'Cormorant Garamond', Georgia, serif;
+    --font-body: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --brand-radius-card: 12px;
+    --brand-radius-btn: 8px;
   }
 
   html {
     scroll-behavior: smooth;
-    font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family: var(--font-body);
   }
 
   body {
@@ -24,7 +28,7 @@
 }
 
 .font-display {
-  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-family: var(--font-display);
 }
 
 .font-arabic {

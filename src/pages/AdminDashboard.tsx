@@ -207,7 +207,7 @@ export function AdminDashboard() {
 
           <div className="space-y-1">
             <h1 className="font-display text-3xl font-semibold text-[#3F2B2F]">Store Admin</h1>
-            <p className="text-xs text-[#866A70]">Sign in to manage Hawaa Homewear</p>
+            <p className="text-xs text-[#866A70]">Sign in to manage your store</p>
           </div>
 
           <form onSubmit={handleLogin} className="space-y-3.5 text-left">
@@ -538,7 +538,7 @@ export function AdminDashboard() {
                         className="rounded-xl bg-white border border-[#EFE0E4] p-3.5 flex flex-col sm:flex-row sm:items-center gap-4"
                       >
                         <img
-                          src={product.images[0] || 'https://fjuuxyjgkhlfskczohbv.supabase.co/storage/v1/object/public/product-images/pajama-teddy.jpg'}
+                          src={product.images[0] || '/placeholders/product.svg'}
                           alt={product.name}
                           className="w-18 h-22 rounded-lg object-cover bg-[#F9F3F0] shrink-0"
                         />
@@ -653,7 +653,7 @@ export function AdminDashboard() {
                     >
                       <div className="h-38 bg-[#F9F3F0] overflow-hidden relative">
                         <img
-                          src={cat.image || 'https://fjuuxyjgkhlfskczohbv.supabase.co/storage/v1/object/public/product-images/pajama-teddy.jpg'}
+                          src={cat.image || '/placeholders/collection.svg'}
                           alt={cat.name}
                           className="w-full h-full object-cover"
                         />

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+  <rect width="800" height="600" fill="#F3ECEE"/>
+  <rect x="36" y="36" width="728" height="528" rx="16" fill="none" stroke="#DACCD0" stroke-width="2" stroke-dasharray="8 8"/>
+  <text x="400" y="308" text-anchor="middle" fill="#8C737B" font-family="sans-serif" font-size="18" letter-spacing="4">BRAND STORY PHOTO</text>
+</svg>

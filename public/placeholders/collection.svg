@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600">
+  <rect width="600" height="600" fill="#F2ECEE"/>
+  <rect x="32" y="32" width="536" height="536" rx="16" fill="none" stroke="#DACCD0" stroke-width="2" stroke-dasharray="8 8"/>
+  <circle cx="300" cy="265" r="48" fill="#E6D9DD"/>
+  <text x="300" y="355" text-anchor="middle" fill="#8C737B" font-family="sans-serif" font-size="15" letter-spacing="3">COLLECTION PHOTO</text>
+</svg>

@@ -2,7 +2,12 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState } 
 import type { ReactNode } from 'react';
 import type { Category, OrderItem, Product, StoreSettings } from '../types';
 import { api } from '../lib/api';
-import { getEffectivePalette, mergeThemeConfig } from '../lib/theme';
+import {
+  FONT_PAIRINGS,
+  RADIUS_VALUES,
+  getEffectivePalette,
+  mergeThemeConfig,
+} from '../lib/theme';
 
 const CART_KEY = 'hawaa_bag_v1';
 
@@ -66,6 +71,8 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (!settings) return;
     const palette = getEffectivePalette(settings.theme);
+    const fonts = FONT_PAIRINGS[settings.theme.fontPairing || 'editorial'] || FONT_PAIRINGS.editorial;
+    const radii = RADIUS_VALUES[settings.theme.radiusStyle || 'soft'] || RADIUS_VALUES.soft;
     const root = document.documentElement;
     root.style.setProperty('--brand-primary', palette.primary);
     root.style.setProperty('--brand-primary-hover', palette.primaryHover);
@@ -75,6 +82,10 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     root.style.setProperty('--brand-border', palette.border);
     root.style.setProperty('--brand-text', palette.text);
     root.style.setProperty('--brand-text-muted', palette.textMuted);
+    root.style.setProperty('--font-display', fonts.display);
+    root.style.setProperty('--font-body', fonts.body);
+    root.style.setProperty('--brand-radius-card', radii.card);
+    root.style.setProperty('--brand-radius-btn', radii.button);
 
     const sub = settings.theme.storeSubtitle ? ` ${settings.theme.storeSubtitle}` : '';
     const ar = settings.arabicName ? ` | ${settings.arabicName}` : '';
@@ -134,7 +145,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
             quantity,
             size,
             color,
-            image: product.images[0] || 'https://fjuuxyjgkhlfskczohbv.supabase.co/storage/v1/object/public/product-images/pajama-teddy.jpg',
+            image: product.images[0] || '/placeholders/product.svg',
           },
         ];
       });

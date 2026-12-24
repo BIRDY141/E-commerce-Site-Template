@@ -68,24 +68,26 @@ export function StoreLayout() {
     >
       <SeasonalDecor theme={theme.seasonalTheme} />
 
-      <div
-        className="border-b px-4 py-2 text-center text-xs tracking-wide font-medium relative z-40"
-        style={
-          useSeasonalBanner
-            ? {
-                backgroundColor: seasonalMeta.bannerBg,
-                color: seasonalMeta.bannerTextColor,
-                borderColor: 'transparent',
-              }
-            : {
-                backgroundColor: 'var(--brand-accent-light)',
-                color: 'var(--brand-text)',
-                borderColor: 'var(--brand-border)',
-              }
-        }
-      >
-        {useSeasonalBanner ? seasonalMeta.bannerText : settings.announcement}
-      </div>
+      {theme.showAnnouncementBar && (
+        <div
+          className="border-b px-4 py-2 text-center text-xs tracking-wide font-medium relative z-40"
+          style={
+            useSeasonalBanner
+              ? {
+                  backgroundColor: seasonalMeta.bannerBg,
+                  color: seasonalMeta.bannerTextColor,
+                  borderColor: 'transparent',
+                }
+              : {
+                  backgroundColor: 'var(--brand-accent-light)',
+                  color: 'var(--brand-text)',
+                  borderColor: 'var(--brand-border)',
+                }
+          }
+        >
+          {useSeasonalBanner ? seasonalMeta.bannerText : settings.announcement}
+        </div>
+      )}
 
       <header
         className="sticky top-0 z-40 backdrop-blur-md border-b"
@@ -120,16 +122,18 @@ export function StoreLayout() {
             <NavLink to="/collections" className={navLinkClass}>
               Collections
             </NavLink>
-            <Link
-              to="/shop?filter=under-500"
-              className={`transition whitespace-nowrap ${
-                location.search.includes('under-500')
-                  ? 'text-[var(--brand-primary)] font-semibold'
-                  : 'text-[var(--brand-text-muted)] hover:text-[var(--brand-primary)]'
-              }`}
-            >
-              Under 500 {settings.currency}
-            </Link>
+            {theme.showPromoBanner && theme.promoPriceCap > 0 && (
+              <Link
+                to="/shop?filter=under-500"
+                className={`transition whitespace-nowrap ${
+                  location.search.includes('under-500')
+                    ? 'text-[var(--brand-primary)] font-semibold'
+                    : 'text-[var(--brand-text-muted)] hover:text-[var(--brand-primary)]'
+                }`}
+              >
+                Under {theme.promoPriceCap} {settings.currency}
+              </Link>
+            )}
             <NavLink to="/about" className={navLinkClass}>
               About
             </NavLink>

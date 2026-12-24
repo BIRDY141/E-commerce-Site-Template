@@ -33,7 +33,7 @@ export function ProductCard({ product, category, currency }: ProductCardProps) {
     >
       <div className="relative aspect-[3/4] overflow-hidden" style={{ backgroundColor: 'var(--brand-surface)' }}>
         <img
-          src={product.images[0] || 'https://fjuuxyjgkhlfskczohbv.supabase.co/storage/v1/object/public/product-images/pajama-teddy.jpg'}
+          src={product.images[0] || '/placeholders/product.svg'}
           alt={product.name}
           className={`w-full h-full object-cover group-hover:scale-103 transition duration-500 ${
             !product.inStock ? 'opacity-60' : ''

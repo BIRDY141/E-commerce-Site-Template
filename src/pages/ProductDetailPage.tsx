@@ -117,7 +117,7 @@ export function ProductDetailPage() {
         <div className="lg:col-span-6 space-y-3">
           <div className="relative aspect-[3/4] rounded-2xl overflow-hidden bg-[#F9F3F0] border border-[#EFE0E4]">
             <img
-              src={product.images[selectedImage] || 'https://fjuuxyjgkhlfskczohbv.supabase.co/storage/v1/object/public/product-images/pajama-teddy.jpg'}
+              src={product.images[selectedImage] || '/placeholders/product.svg'}
               alt={product.name}
               className="w-full h-full object-cover"
             />

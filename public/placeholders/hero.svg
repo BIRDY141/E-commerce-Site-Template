@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750">
+  <rect width="1200" height="750" fill="#F3ECEE"/>
+  <rect x="48" y="48" width="1104" height="654" rx="20" fill="none" stroke="#D8C7CC" stroke-width="2" stroke-dasharray="10 10"/>
+  <circle cx="600" cy="335" r="56" fill="#E8DCE0"/>
+  <path d="M578 350 L595 326 L610 344 L622 330 L634 350 Z" fill="#B89EA6"/>
+  <circle cx="588" cy="318" r="6" fill="#B89EA6"/>
+  <text x="600" y="435" text-anchor="middle" fill="#8C737B" font-family="sans-serif" font-size="22" letter-spacing="4">HERO IMAGE PLACEHOLDER</text>
+  <text x="600" y="468" text-anchor="middle" fill="#A69097" font-family="sans-serif" font-size="14">Upload your own hero photo in Admin → Theme &amp; Builder</text>
+</svg>

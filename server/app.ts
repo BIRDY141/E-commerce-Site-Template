@@ -91,20 +91,28 @@ app.post('/api/orders', async (req, res) => {
       return;
     }
 
+    const settings = await storeRepo.getSettings();
     const cleanedPhone = phone.replace(/[\s\-()]/g, '');
-    const phoneMatch = cleanedPhone.match(/^(?:\+?20|0020|0)?(1[0125]\d{8})$/);
-    if (!phoneMatch || /^(\d)\1{7}$/.test(phoneMatch[1].slice(2))) {
-      res
-        .status(400)
-        .json({ error: 'Please enter a valid 11-digit Egyptian mobile number (010/011/012/015).' });
+    let normalizedPhone = cleanedPhone;
+
+    if (settings.theme.requireEgyptianPhone) {
+      const phoneMatch = cleanedPhone.match(/^(?:\+?20|0020|0)?(1[0125]\d{8})$/);
+      if (!phoneMatch || /^(\d)\1{7}$/.test(phoneMatch[1].slice(2))) {
+        res.status(400).json({
+          error: 'Please enter a valid 11-digit Egyptian mobile number (010/011/012/015).',
+        });
+        return;
+      }
+      normalizedPhone = `0${phoneMatch[1]}`;
+    } else if (!/^\+?\d{7,15}$/.test(cleanedPhone)) {
+      res.status(400).json({ error: 'Please enter a valid phone number.' });
       return;
     }
-    const normalizedPhone = `0${phoneMatch[1]}`;
 
     const order = await storeRepo.createOrder({
       customerName,
       phone: normalizedPhone,
-      city: city === 'Giza' ? 'Giza' : 'Cairo',
+      city: city?.trim() || settings.theme.deliveryZones[0]?.name || 'Cairo',
       area,
       address,
       notes,

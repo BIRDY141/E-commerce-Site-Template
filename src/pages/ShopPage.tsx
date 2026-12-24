@@ -27,8 +27,9 @@ export function ShopPage() {
       list = list.filter((p) => p.categoryId === activeCategory.id);
     }
 
+    const cap = settings?.theme.promoPriceCap || 500;
     if (under500Only) {
-      list = list.filter((p) => p.price < 500);
+      list = list.filter((p) => p.price < cap);
     }
 
     if (inStockOnly) {
@@ -90,10 +91,10 @@ export function ShopPage() {
         <div>
           <h1 className="font-display text-4xl sm:text-5xl font-semibold text-[#3F2B2F]">
             {under500Only
-              ? `Under 500 ${settings.currency}`
+              ? `Under ${settings.theme.promoPriceCap || 500} ${settings.currency}`
               : activeCategory
                 ? activeCategory.name
-                : 'All Homewear'}
+                : 'All Products'}
           </h1>
           <p className="text-sm text-[#7A5E64] mt-1">
             {activeCategory?.description ||
@@ -160,7 +161,7 @@ export function ShopPage() {
                     : 'text-[#664D52] hover:bg-[#FDF5F6]'
                 }`}
               >
-                <span>All Homewear</span>
+                <span>All Products</span>
                 <span className="text-xs text-[#9E7C84] ml-2">{products.length}</span>
               </button>
 
@@ -173,9 +174,9 @@ export function ShopPage() {
                     : 'text-[#664D52] hover:bg-[#FDF5F6]'
                 }`}
               >
-                <span>Under 500 {settings.currency}</span>
+                <span>Under {settings.theme.promoPriceCap || 500} {settings.currency}</span>
                 <span className="text-xs text-[#9E7C84] ml-2">
-                  {products.filter((p) => p.price < 500).length}
+                  {products.filter((p) => p.price < (settings.theme.promoPriceCap || 500)).length}
                 </span>
               </button>
 

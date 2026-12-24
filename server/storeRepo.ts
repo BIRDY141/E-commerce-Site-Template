@@ -129,8 +129,8 @@ function writeLocalDb(db: StoreDatabase): void {
 
 function rowToSettings(row: Record<string, unknown>): StoreSettings {
   return {
-    storeName: String(row.store_name ?? 'Hawaa'),
-    arabicName: String(row.arabic_name ?? 'حواء'),
+    storeName: String(row.store_name ?? 'Your Brand'),
+    arabicName: String(row.arabic_name ?? ''),
     tagline: String(row.tagline ?? ''),
     subTagline: String(row.sub_tagline ?? ''),
     announcement: String(row.announcement ?? ''),
@@ -139,8 +139,8 @@ function rowToSettings(row: Record<string, unknown>): StoreSettings {
     deliveryFeeGiza: Number(row.delivery_fee_giza ?? 65),
     freeDeliveryThreshold: Number(row.free_delivery_threshold ?? 1200),
     currency: String(row.currency ?? 'EGP'),
-    instagramHandle: String(row.instagram_handle ?? '@hawaa_homewear'),
-    instagramUrl: String(row.instagram_url ?? 'https://www.instagram.com/hawaa_homewear'),
+    instagramHandle: String(row.instagram_handle ?? '@yourstore'),
+    instagramUrl: String(row.instagram_url ?? ''),
     whatsappNumber: String(row.whatsapp_number ?? ''),
     adminPin: String(row.admin_pin ?? process.env.ADMIN_PIN ?? '1234'),
     theme: mergeThemeConfig(row.theme_config as Partial<StoreThemeConfig> | undefined),
@@ -241,7 +241,7 @@ function rowToOrder(row: Record<string, unknown>): Order {
     orderNumber: String(row.order_number),
     customerName: String(row.customer_name),
     phone: String(row.phone),
-    city: row.city === 'Giza' ? 'Giza' : 'Cairo',
+    city: String(row.city || 'Cairo'),
     area: String(row.area),
     address: String(row.address),
     notes: String(row.notes ?? ''),
@@ -451,7 +451,7 @@ export const storeRepo = {
   async createOrder(input: {
     customerName: string;
     phone: string;
-    city: 'Cairo' | 'Giza';
+    city: string;
     area: string;
     address: string;
     notes?: string;
@@ -459,13 +459,19 @@ export const storeRepo = {
   }): Promise<Order> {
     const supabase = await getAuthedSupabase();
     const settings = await this.getSettings();
-    const normalizedCity: 'Cairo' | 'Giza' = input.city === 'Giza' ? 'Giza' : 'Cairo';
+    const chosenCity = input.city?.trim() || settings.theme.deliveryZones[0]?.name || 'Cairo';
     const subtotal = input.items.reduce(
       (sum, item) => sum + Number(item.price) * Number(item.quantity),
       0,
     );
-    const baseFee =
-      normalizedCity === 'Giza' ? settings.deliveryFeeGiza : settings.deliveryFeeCairo;
+    const matchedZone = settings.theme.deliveryZones.find(
+      (z) => z.name.toLowerCase() === chosenCity.toLowerCase(),
+    );
+    const baseFee = matchedZone
+      ? Number(matchedZone.fee)
+      : chosenCity.toLowerCase() === 'giza'
+        ? settings.deliveryFeeGiza
+        : settings.deliveryFeeCairo;
     const deliveryFee =
       settings.freeDeliveryThreshold > 0 && subtotal >= settings.freeDeliveryThreshold
         ? 0
@@ -483,10 +489,10 @@ export const storeRepo = {
 
     const newOrder: Order = {
       id: `ord-${crypto.randomUUID().slice(0, 8)}`,
-      orderNumber: `HW-${1001 + orderCount}`,
+      orderNumber: `ORD-${1001 + orderCount}`,
       customerName: input.customerName.trim(),
       phone: input.phone.trim(),
-      city: normalizedCity,
+      city: chosenCity,
       area: input.area.trim(),
       address: input.address.trim(),
       notes: input.notes?.trim() || '',
@@ -521,7 +527,7 @@ export const storeRepo = {
         arabicName: body.arabicName?.trim() || '',
         slug: makeSlug(body.name!),
         description: body.description?.trim() || '',
-        image: body.image?.trim() || 'https://fjuuxyjgkhlfskczohbv.supabase.co/storage/v1/object/public/product-images/pajama-teddy.jpg',
+        image: body.image?.trim() || '/placeholders/collection.svg',
         sortOrder: maxOrder + 1,
       };
       db.categories.push(category);
@@ -647,7 +653,7 @@ export const storeRepo = {
       images:
         Array.isArray(body.images) && body.images.length > 0
           ? body.images
-          : ['https://fjuuxyjgkhlfskczohbv.supabase.co/storage/v1/object/public/product-images/pajama-teddy.jpg'],
+          : ['/placeholders/product.svg'],
       inStock: body.inStock !== false,
       featured: Boolean(body.featured),
       badge: body.badge?.trim() || '',

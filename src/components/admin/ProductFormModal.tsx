@@ -4,23 +4,16 @@ import type { Category, Product, ProductColor } from '../../types';
 import { api } from '../../lib/api';
 
 const FABRIC_PRESETS = [
-  'قطيفة مبطنة · Double-Lined Plush',
-  'هايدي وشين · Double-Faced Heidi Fleece',
-  'قطيفة شتوي · Winter Velvet',
-  'قطن شعيرات ليكرا · Cotton Lycra',
-  'ستان ناعم · Satin',
+  '100% Cotton',
+  'Linen Blend',
+  'Velvet / Plush',
+  'Satin',
+  'Handmade / Artisan',
 ];
 
-const SIZE_PRESETS = [
-  'Free Size (50–80 kg)',
-  'Free Size (55–85 kg)',
-  'S / M',
-  'L / XL',
-  'Plus Size (85–120 kg)',
-  'One Size',
-];
+const SIZE_PRESETS = ['XS', 'S', 'M', 'L', 'XL', 'One Size', 'Standard'];
 
-const BADGE_PRESETS = ['', 'New', 'Best Seller', '3 Pieces', '85–120 kg'];
+const BADGE_PRESETS = ['', 'New', 'Best Seller', 'Limited', 'Gift'];
 
 const COLOR_PRESETS: ProductColor[] = [
   { name: 'Baby Pink', hex: '#F3C6D1' },
@@ -189,7 +182,7 @@ export function ProductFormModal({
         description: description.trim(),
         sizes: sizes.length > 0 ? sizes : ['Free Size'],
         colors: colors.length > 0 ? colors : [{ name: 'Baby Pink', hex: '#F3C6D1' }],
-        images: images.length > 0 ? images : ['https://fjuuxyjgkhlfskczohbv.supabase.co/storage/v1/object/public/product-images/pajama-teddy.jpg'],
+        images: images.length > 0 ? images : ['/placeholders/product.svg'],
         inStock,
         featured,
       };

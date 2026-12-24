@@ -19,7 +19,7 @@ export function CategoryFormModal({
   const [name, setName] = useState('');
   const [arabicName, setArabicName] = useState('');
   const [description, setDescription] = useState('');
-  const [image, setImage] = useState('https://fjuuxyjgkhlfskczohbv.supabase.co/storage/v1/object/public/product-images/pajama-teddy.jpg');
+  const [image, setImage] = useState('/placeholders/collection.svg');
   const [uploading, setUploading] = useState(false);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
@@ -32,12 +32,12 @@ export function CategoryFormModal({
       setName(editingCategory.name);
       setArabicName(editingCategory.arabicName || '');
       setDescription(editingCategory.description || '');
-      setImage(editingCategory.image || 'https://fjuuxyjgkhlfskczohbv.supabase.co/storage/v1/object/public/product-images/pajama-teddy.jpg');
+      setImage(editingCategory.image || '/placeholders/collection.svg');
     } else {
       setName('');
       setArabicName('');
       setDescription('');
-      setImage('https://fjuuxyjgkhlfskczohbv.supabase.co/storage/v1/object/public/product-images/pajama-bows.jpg');
+      setImage('/placeholders/collection.svg');
     }
   }, [open, editingCategory]);
 
@@ -70,7 +70,7 @@ export function CategoryFormModal({
         name: name.trim(),
         arabicName: arabicName.trim(),
         description: description.trim(),
-        image: image.trim() || 'https://fjuuxyjgkhlfskczohbv.supabase.co/storage/v1/object/public/product-images/pajama-teddy.jpg',
+        image: image.trim() || '/placeholders/collection.svg',
       };
       if (editingCategory) {
         await api.updateCategory(editingCategory.id, payload);

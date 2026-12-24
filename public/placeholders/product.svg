@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800">
+  <rect width="600" height="800" fill="#F4EFF0"/>
+  <rect x="32" y="32" width="536" height="736" rx="16" fill="none" stroke="#DDD0D4" stroke-width="2" stroke-dasharray="8 8"/>
+  <rect x="240" y="310" width="120" height="120" rx="16" fill="#E8DDE0"/>
+  <path d="M276 384 L294 358 L310 376 L322 362 L334 384 Z" fill="#B89EA6"/>
+  <text x="300" y="480" text-anchor="middle" fill="#8C737B" font-family="sans-serif" font-size="16" letter-spacing="3">PRODUCT PHOTO</text>
+</svg>

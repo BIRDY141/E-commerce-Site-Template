@@ -115,7 +115,7 @@ export const api = {
   createOrder: (payload: {
     customerName: string;
     phone: string;
-    city: 'Cairo' | 'Giza';
+    city: string;
     area: string;
     address: string;
     notes?: string;

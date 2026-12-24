@@ -105,7 +105,7 @@ export function CartDrawer({
                 className="flex gap-3.5 p-3 rounded-xl bg-white border border-[#EFE0E4]"
               >
                 <img
-                  src={item.image || 'https://fjuuxyjgkhlfskczohbv.supabase.co/storage/v1/object/public/product-images/pajama-teddy.jpg'}
+                  src={item.image || '/placeholders/product.svg'}
                   alt={item.name}
                   className="w-18 h-24 rounded-lg object-cover bg-[#F9F3F0] shrink-0"
                 />

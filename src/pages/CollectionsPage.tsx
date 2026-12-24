@@ -17,14 +17,13 @@ export function CollectionsPage() {
 
       <div className="max-w-2xl mb-10">
         <p className="text-[11px] uppercase tracking-[0.22em] text-[#A65E6E] font-semibold">
-          Hawaa Directory
+          Directory
         </p>
         <h1 className="font-display text-4xl sm:text-5xl font-semibold text-[#3F2B2F] mt-1">
           Collections
         </h1>
         <p className="text-sm sm:text-base text-[#6E5359] mt-2 leading-relaxed">
-          Explore our seasonal homewear lines, from winter velvet and double-faced Heidi fleece to
-          everyday cotton-lycra and three-piece robe sets.
+          Browse all collections currently available in our catalog.
         </p>
       </div>
 
@@ -39,7 +38,7 @@ export function CollectionsPage() {
             >
               <div className="aspect-[4/4] bg-[#F9F3F0] overflow-hidden">
                 <img
-                  src={cat.image || 'https://fjuuxyjgkhlfskczohbv.supabase.co/storage/v1/object/public/product-images/pajama-teddy.jpg'}
+                  src={cat.image || '/placeholders/collection.svg'}
                   alt={cat.name}
                   className="w-full h-full object-cover group-hover:scale-104 transition duration-500"
                 />

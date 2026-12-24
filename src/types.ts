@@ -48,7 +48,7 @@ export interface Order {
   orderNumber: string;
   customerName: string;
   phone: string;
-  city: 'Cairo' | 'Giza';
+  city: string;
   area: string;
   address: string;
   notes?: string;
@@ -69,6 +69,9 @@ export type SeasonalEventTheme =
   | 'eid-adha';
 
 export type LogoIconStyle = 'crest' | 'monogram' | 'bag' | 'heart' | 'star' | 'minimal';
+export type FontPairing = 'editorial' | 'modern' | 'classic' | 'artisan';
+export type RadiusStyle = 'sharp' | 'soft' | 'rounded';
+export type HeroLayout = 'split' | 'centered' | 'banner';
 
 export interface ThemePalette {
   primary: string;
@@ -81,14 +84,49 @@ export interface ThemePalette {
   textMuted: string;
 }
 
+export interface DeliveryZone {
+  name: string;
+  fee: number;
+}
+
+export interface BrandHighlight {
+  subtitle: string;
+  title: string;
+  description: string;
+}
+
 export interface StoreThemeConfig {
   storeSubtitle: string;
   logoUrl: string;
   logoIconStyle: LogoIconStyle;
+  fontPairing: FontPairing;
+  radiusStyle: RadiusStyle;
+  heroLayout: HeroLayout;
   heroImage: string;
+  heroCtaLabel: string;
+  heroSecondaryCtaLabel: string;
   promoImage: string;
+  promoEyebrow: string;
+  promoTitle: string;
+  promoDescription: string;
+  promoButtonLabel: string;
+  promoPriceCap: number;
   aboutImage: string;
   aboutText: string;
+  aboutHighlights: BrandHighlight[];
+  showAnnouncementBar: boolean;
+  showTrustBar: boolean;
+  trustBarItems: string[];
+  showCollectionsOnHome: boolean;
+  showPromoBanner: boolean;
+  showSizeGuide: boolean;
+  deliveryZones: DeliveryZone[];
+  paymentMethodLabel: string;
+  requireEgyptianPhone: boolean;
+  requireWhatsappConfirm: boolean;
+  tiktokUrl: string;
+  facebookUrl: string;
+  contactEmail: string;
   palette: ThemePalette;
   seasonalTheme: SeasonalEventTheme;
   showSeasonalBanner: boolean;

@@ -1,4 +1,10 @@
-import type { SeasonalEventTheme, StoreThemeConfig, ThemePalette } from '../types';
+import type {
+  FontPairing,
+  RadiusStyle,
+  SeasonalEventTheme,
+  StoreThemeConfig,
+  ThemePalette,
+} from '../types';
 
 export const DEFAULT_PALETTE: ThemePalette = {
   primary: '#A65E6E',
@@ -11,18 +17,101 @@ export const DEFAULT_PALETTE: ThemePalette = {
   textMuted: '#6E5359',
 };
 
+export const FONT_PAIRINGS: Record<
+  FontPairing,
+  { name: string; display: string; body: string; sample: string }
+> = {
+  editorial: {
+    name: 'Editorial Serif',
+    display: "'Cormorant Garamond', Georgia, serif",
+    body: "'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif",
+    sample: 'Cormorant + DM Sans',
+  },
+  modern: {
+    name: 'Modern Minimal',
+    display: "'Plus Jakarta Sans', -apple-system, sans-serif",
+    body: "'DM Sans', -apple-system, sans-serif",
+    sample: 'Jakarta + DM Sans',
+  },
+  classic: {
+    name: 'Classic Boutique',
+    display: "'Playfair Display', Georgia, serif",
+    body: "'DM Sans', -apple-system, sans-serif",
+    sample: 'Playfair + DM Sans',
+  },
+  artisan: {
+    name: 'Warm Artisan',
+    display: "'Fraunces', Georgia, serif",
+    body: "'DM Sans', -apple-system, sans-serif",
+    sample: 'Fraunces + DM Sans',
+  },
+};
+
+export const RADIUS_VALUES: Record<RadiusStyle, { label: string; card: string; button: string }> = {
+  sharp: { label: 'Sharp', card: '2px', button: '2px' },
+  soft: { label: 'Soft', card: '12px', button: '8px' },
+  rounded: { label: 'Rounded', card: '22px', button: '999px' },
+};
+
 export const DEFAULT_THEME_CONFIG: StoreThemeConfig = {
-  storeSubtitle: 'Homewear',
+  storeSubtitle: 'Online Store',
   logoUrl: '',
-  logoIconStyle: 'crest',
-  heroImage:
-    'https://fjuuxyjgkhlfskczohbv.supabase.co/storage/v1/object/public/product-images/hero-flatlay.jpg',
-  promoImage:
-    'https://fjuuxyjgkhlfskczohbv.supabase.co/storage/v1/object/public/product-images/pajama-bows.jpg',
-  aboutImage:
-    'https://fjuuxyjgkhlfskczohbv.supabase.co/storage/v1/object/public/product-images/robe-three-piece.jpg',
+  logoIconStyle: 'monogram',
+  fontPairing: 'editorial',
+  radiusStyle: 'soft',
+  heroLayout: 'split',
+  heroImage: '/placeholders/hero.svg',
+  heroCtaLabel: 'Shop Collection',
+  heroSecondaryCtaLabel: 'Browse Categories',
+  promoImage: '/placeholders/collection.svg',
+  promoEyebrow: 'Featured Offer',
+  promoTitle: 'Everyday Picks Under 500',
+  promoDescription:
+    'Highlight your best-value collection, seasonal bundle, or special discount here.',
+  promoButtonLabel: 'Shop Offer',
+  promoPriceCap: 500,
+  aboutImage: '/placeholders/about.svg',
   aboutText:
-    'Started with a simple idea: the pieces you wear every morning and night deserve thoughtful fabrics, feminine details, and relaxed cuts that stay soft wash after wash.',
+    'Share your brand story here — what inspired your store, the quality behind your products, and what customers can expect from every order.',
+  aboutHighlights: [
+    {
+      subtitle: 'Highlight 01',
+      title: 'Quality Materials',
+      description: 'Describe your craftsmanship, ingredients, or fabrics in one or two sentences.',
+    },
+    {
+      subtitle: 'Highlight 02',
+      title: 'Fast Local Delivery',
+      description: 'Explain your shipping timeline and packaging care for every customer order.',
+    },
+    {
+      subtitle: 'Highlight 03',
+      title: 'Easy Support',
+      description: 'Let shoppers know how to reach you on WhatsApp or Instagram with questions.',
+    },
+  ],
+  showAnnouncementBar: true,
+  showTrustBar: true,
+  trustBarItems: [
+    'Fast Local Delivery',
+    'Cash on Delivery',
+    '2–3 Working Days',
+    'Easy Exchange Support',
+  ],
+  showCollectionsOnHome: true,
+  showPromoBanner: true,
+  showSizeGuide: false,
+  deliveryZones: [
+    { name: 'Cairo', fee: 65 },
+    { name: 'Giza', fee: 65 },
+    { name: 'Alexandria', fee: 85 },
+  ],
+  paymentMethodLabel: 'Cash on Delivery',
+  requireEgyptianPhone: true,
+  requireWhatsappConfirm: true,
+  tiktokUrl: '',
+  facebookUrl: '',
+  contactEmail: '',
   palette: DEFAULT_PALETTE,
   seasonalTheme: 'none',
   showSeasonalBanner: true,
@@ -138,7 +227,7 @@ export const SEASONAL_THEMES: Record<SeasonalEventTheme, SeasonalThemeMeta> = {
     name: 'Christmas',
     arabicLabel: 'الكريسماس',
     description: 'Adds a Santa hat to your logo, gentle snowfall, and festive pine & crimson accents.',
-    bannerText: 'Happy Holidays · Festive Season Collection & Gift Picks',
+    bannerText: 'Happy Holidays · Festive Season Offers & Gift Picks',
     bannerBg: '#1F4A38',
     bannerTextColor: '#FFF9F0',
     accentOverride: {
@@ -154,7 +243,7 @@ export const SEASONAL_THEMES: Record<SeasonalEventTheme, SeasonalThemeMeta> = {
     name: 'Halloween',
     arabicLabel: 'هالوين',
     description: 'Adds a witch hat to your logo, subtle floating bats, and warm autumn-plum accents.',
-    bannerText: 'Spooky Season · Cozy Autumn & Halloween Picks',
+    bannerText: 'Spooky Season · Limited Autumn & Halloween Picks',
     bannerBg: '#2D1E38',
     bannerTextColor: '#FFE8D1',
     accentOverride: {
@@ -169,8 +258,8 @@ export const SEASONAL_THEMES: Record<SeasonalEventTheme, SeasonalThemeMeta> = {
     id: 'ramadan',
     name: 'Ramadan',
     arabicLabel: 'رمضان كريم',
-    description: 'Hanging fanoos lanterns, crescent moon accents, subtle gold stars, and warm royal-gold tones.',
-    bannerText: 'رمضان كريم · Ramadan Kareem — Cozy Nights & Suhoor Sets',
+    description: 'Hanging fanoos lanterns, crescent moon accents, and warm royal-gold tones.',
+    bannerText: 'رمضان كريم · Ramadan Kareem — Special Seasonal Collection',
     bannerBg: '#1B2A4A',
     bannerTextColor: '#F5DFB0',
     accentOverride: {
@@ -186,7 +275,7 @@ export const SEASONAL_THEMES: Record<SeasonalEventTheme, SeasonalThemeMeta> = {
     name: 'Eid al-Fitr',
     arabicLabel: 'عيد الفطر',
     description: 'Celebratory crescent & gold confetti accents with soft emerald and champagne-gold styling.',
-    bannerText: 'عيد فطر مبارك · Eid al-Fitr Mubarak — Celebrate in Comfort',
+    bannerText: 'عيد فطر مبارك · Eid al-Fitr Mubarak — Celebrate in Style',
     bannerBg: '#1C5446',
     bannerTextColor: '#F9E8C2',
     accentOverride: {
@@ -201,7 +290,7 @@ export const SEASONAL_THEMES: Record<SeasonalEventTheme, SeasonalThemeMeta> = {
     id: 'eid-adha',
     name: 'Eid al-Adha',
     arabicLabel: 'عيد الأضحى',
-    description: 'Festive hanging stars, crescent emblem, and warm desert-gold & olive accents.',
+    description: 'Festive hanging lanterns, crescent emblem, and warm desert-gold & olive accents.',
     bannerText: 'عيد أضحى مبارك · Eid al-Adha Mubarak — Wishing You Joy & Peace',
     bannerBg: '#5C4028',
     bannerTextColor: '#FBEBD2',
@@ -224,6 +313,18 @@ export function mergeThemeConfig(partial?: Partial<StoreThemeConfig> | null): St
       ...DEFAULT_PALETTE,
       ...(safe.palette || {}),
     },
+    aboutHighlights:
+      Array.isArray(safe.aboutHighlights) && safe.aboutHighlights.length > 0
+        ? safe.aboutHighlights
+        : DEFAULT_THEME_CONFIG.aboutHighlights,
+    trustBarItems:
+      Array.isArray(safe.trustBarItems) && safe.trustBarItems.length > 0
+        ? safe.trustBarItems
+        : DEFAULT_THEME_CONFIG.trustBarItems,
+    deliveryZones:
+      Array.isArray(safe.deliveryZones) && safe.deliveryZones.length > 0
+        ? safe.deliveryZones
+        : DEFAULT_THEME_CONFIG.deliveryZones,
   };
 }
 

@@ -9,9 +9,10 @@ import { InstagramIcon } from '../components/InstagramIcon';
 export function CheckoutPage() {
   const { settings, cart, subtotal, updateQty, removeItem, clearCart } = useStore();
 
+  const zones = settings?.theme.deliveryZones || [{ name: 'Cairo', fee: 65 }];
   const [customerName, setCustomerName] = useState('');
   const [phone, setPhone] = useState('');
-  const [city, setCity] = useState<'Cairo' | 'Giza'>('Cairo');
+  const [city, setCity] = useState<string>(zones[0]?.name || 'Cairo');
   const [area, setArea] = useState('');
   const [address, setAddress] = useState('');
   const [notes, setNotes] = useState('');
@@ -22,17 +23,20 @@ export function CheckoutPage() {
 
   if (!settings) return null;
 
-  const validateEgyptianPhone = (raw: string): string | null => {
+  const validatePhone = (raw: string): string | null => {
     const cleaned = raw.replace(/[\s\-()]/g, '');
-    const match = cleaned.match(/^(?:\+?20|0020|0)?(1[0125]\d{8})$/);
-    if (!match) return null;
-    const digits = `0${match[1]}`;
-    // Reject obvious placeholder/repeated numbers like 01000000000 or 01111111111
-    if (/^(\d)\1{7}$/.test(digits.slice(3))) return null;
-    return digits;
+    if (settings.theme.requireEgyptianPhone) {
+      const match = cleaned.match(/^(?:\+?20|0020|0)?(1[0125]\d{8})$/);
+      if (!match) return null;
+      const digits = `0${match[1]}`;
+      if (/^(\d)\1{7}$/.test(digits.slice(3))) return null;
+      return digits;
+    }
+    return /^\+?\d{7,15}$/.test(cleaned) ? cleaned : null;
   };
 
-  const baseFee = city === 'Giza' ? settings.deliveryFeeGiza : settings.deliveryFeeCairo;
+  const matchedZone = zones.find((z) => z.name === city) || zones[0];
+  const baseFee = matchedZone ? matchedZone.fee : settings.deliveryFeeCairo;
   const freeThreshold = settings.freeDeliveryThreshold || 0;
   const qualifiesFree = freeThreshold > 0 && subtotal >= freeThreshold;
   const deliveryFee = cart.length === 0 ? 0 : qualifiesFree ? 0 : baseFee;
@@ -56,9 +60,13 @@ export function CheckoutPage() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError('');
-    const validPhone = validateEgyptianPhone(phone);
+    const validPhone = validatePhone(phone);
     if (!validPhone) {
-      setError('Please enter a valid 11-digit Egyptian mobile number (e.g. 010, 011, 012, or 015XXXXXXXX).');
+      setError(
+        settings.theme.requireEgyptianPhone
+          ? 'Please enter a valid 11-digit Egyptian mobile number (e.g. 010, 011, 012, or 015XXXXXXXX).'
+          : 'Please enter a valid phone number.',
+      );
       return;
     }
     setSubmitting(true);
@@ -85,16 +93,17 @@ export function CheckoutPage() {
 
   if (placedOrder) {
     const waLink = buildWhatsAppLink(placedOrder);
+    const mustConfirmWa = Boolean(waLink && settings.theme.requireWhatsappConfirm);
     return (
       <div className="max-w-xl mx-auto w-full px-4 py-16 text-center space-y-6">
         <div
           className={`w-16 h-16 rounded-full flex items-center justify-center mx-auto ${
-            whatsappSent || !waLink
+            whatsappSent || !mustConfirmWa
               ? 'bg-[#EDF6F0] text-[#4F7D5C]'
               : 'bg-[#FFF5E6] text-[#9B6321]'
           }`}
         >
-          {whatsappSent || !waLink ? (
+          {whatsappSent || !mustConfirmWa ? (
             <CheckCircle2 className="w-9 h-9" />
           ) : (
             <MessageCircle className="w-8 h-8" />
@@ -106,12 +115,12 @@ export function CheckoutPage() {
             Order #{placedOrder.orderNumber}
           </p>
           <h1 className="font-display text-4xl font-semibold text-[#3F2B2F]">
-            {whatsappSent || !waLink
+            {whatsappSent || !mustConfirmWa
               ? `Thank you, ${placedOrder.customerName}`
               : 'One Last Step: Confirm on WhatsApp'}
           </h1>
           <p className="text-sm text-[#6E5359] leading-relaxed">
-            {waLink && !whatsappSent ? (
+            {mustConfirmWa && !whatsappSent ? (
               <>
                 Your order details are saved, but <strong>you must send your order via WhatsApp</strong>{' '}
                 below to confirm delivery to{' '}
@@ -177,7 +186,7 @@ export function CheckoutPage() {
             </div>
           )}
 
-          {(whatsappSent || !waLink) && (
+          {(whatsappSent || !mustConfirmWa) && (
             <div className="flex flex-col sm:flex-row justify-center gap-3">
               <a
                 href={settings.instagramUrl}
@@ -296,15 +305,18 @@ export function CheckoutPage() {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label className="block text-xs font-medium text-[#664D52] mb-1.5">
-                Governorate *
+                City / Delivery Zone *
               </label>
               <select
                 value={city}
-                onChange={(e) => setCity(e.target.value as 'Cairo' | 'Giza')}
+                onChange={(e) => setCity(e.target.value)}
                 className="w-full px-3 py-2.5 rounded-lg border border-[#E8D5DA] bg-white text-sm focus:outline-none focus:border-[#A65E6E]"
               >
-                <option value="Cairo">Cairo</option>
-                <option value="Giza">Giza</option>
+                {zones.map((z) => (
+                  <option key={z.name} value={z.name}>
+                    {z.name} ({z.fee} {settings.currency})
+                  </option>
+                ))}
               </select>
             </div>
 
