@@ -24,21 +24,18 @@ export function AboutPage() {
             {settings.tagline}
           </h1>
           <p className="text-sm sm:text-base text-[#664D52] leading-relaxed">
-            Hawaa ({settings.arabicName}) started with a simple idea: the pieces you wear at home
-            every morning and night deserve thoughtful fabrics, feminine details, and relaxed cuts
-            that stay soft wash after wash.
+            {settings.theme.aboutText}
           </p>
           <p className="text-sm sm:text-base text-[#664D52] leading-relaxed">
-            Based in Egypt and delivering across Cairo and Giza, we curate seasonal two-piece
-            pajamas, three-piece robe sets, and breathable cotton loungewear at accessible prices.
+            {settings.deliveryNote}.
           </p>
         </div>
 
         <div className="md:col-span-6">
           <div className="aspect-[4/3] rounded-2xl overflow-hidden border border-[#EFE0E4] bg-[#F5ECE8]">
             <img
-              src="https://fjuuxyjgkhlfskczohbv.supabase.co/storage/v1/object/public/product-images/robe-three-piece.jpg"
-              alt="Hawaa three-piece robe set"
+              src={settings.theme.aboutImage}
+              alt={settings.storeName}
               className="w-full h-full object-cover"
             />
           </div>

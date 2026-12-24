@@ -48,7 +48,7 @@ export function CheckoutPage() {
       )
       .join('\n');
     const text = encodeURIComponent(
-      `Hello Hawaa Homewear,\nOrder Reference: ${order.orderNumber}\n\n${itemLines}\n\nTotal: ${order.total} ${settings.currency} (Cash on Delivery)\nName: ${order.customerName}\nPhone: ${order.phone}\nAddress: ${order.city}, ${order.area} — ${order.address}`,
+      `Hello ${settings.storeName},\nOrder Reference: ${order.orderNumber}\n\n${itemLines}\n\nTotal: ${order.total} ${settings.currency} (Cash on Delivery)\nName: ${order.customerName}\nPhone: ${order.phone}\nAddress: ${order.city}, ${order.area} — ${order.address}`,
     );
     return `https://wa.me/${cleanNum}?text=${text}`;
   };

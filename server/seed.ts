@@ -1,4 +1,5 @@
 import type { StoreDatabase } from '../src/types';
+import { DEFAULT_THEME_CONFIG } from '../src/lib/theme.js';
 
 export const initialStoreData: StoreDatabase = {
   settings: {
@@ -16,6 +17,7 @@ export const initialStoreData: StoreDatabase = {
     instagramUrl: 'https://www.instagram.com/hawaa_homewear',
     whatsappNumber: '',
     adminPin: process.env.ADMIN_PIN || '1234',
+    theme: DEFAULT_THEME_CONFIG,
   },
   categories: [
     {

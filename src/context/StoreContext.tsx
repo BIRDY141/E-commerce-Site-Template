@@ -2,6 +2,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState } 
 import type { ReactNode } from 'react';
 import type { Category, OrderItem, Product, StoreSettings } from '../types';
 import { api } from '../lib/api';
+import { getEffectivePalette, mergeThemeConfig } from '../lib/theme';
 
 const CART_KEY = 'hawaa_bag_v1';
 
@@ -53,10 +54,32 @@ export function StoreProvider({ children }: { children: ReactNode }) {
 
   const refreshStore = useCallback(async () => {
     const data = await api.getStore();
-    setSettings(data.settings);
+    const mergedSettings = {
+      ...data.settings,
+      theme: mergeThemeConfig(data.settings.theme),
+    };
+    setSettings(mergedSettings);
     setCategories(data.categories);
     setProducts(data.products);
   }, []);
+
+  useEffect(() => {
+    if (!settings) return;
+    const palette = getEffectivePalette(settings.theme);
+    const root = document.documentElement;
+    root.style.setProperty('--brand-primary', palette.primary);
+    root.style.setProperty('--brand-primary-hover', palette.primaryHover);
+    root.style.setProperty('--brand-bg', palette.background);
+    root.style.setProperty('--brand-surface', palette.surface);
+    root.style.setProperty('--brand-accent-light', palette.accentLight);
+    root.style.setProperty('--brand-border', palette.border);
+    root.style.setProperty('--brand-text', palette.text);
+    root.style.setProperty('--brand-text-muted', palette.textMuted);
+
+    const sub = settings.theme.storeSubtitle ? ` ${settings.theme.storeSubtitle}` : '';
+    const ar = settings.arabicName ? ` | ${settings.arabicName}` : '';
+    document.title = `${settings.storeName}${sub}${ar}`;
+  }, [settings]);
 
   useEffect(() => {
     refreshStore().finally(() => setLoading(false));

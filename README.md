@@ -1,34 +1,44 @@
-# Hawaa Homewear
+# Customizable E-Commerce Store Template
 
-Web storefront and store management dashboard for **Hawaa Homewear (حواء)**, a women's homewear brand delivering across Cairo and Giza.
+A reusable, multi-page e-commerce storefront and admin dashboard template built with React, TypeScript, Tailwind CSS, Express, and Supabase (Postgres + Storage), ready for zero-cost deployment on Vercel.
 
-Built with React, TypeScript, Tailwind CSS, Express, and Supabase (Postgres + Storage), configured for deployment on Vercel.
+Customize the store name, logo/icon, full color palette, banner imagery, currency, delivery fees, categories, products, and seasonal event themes directly from the built-in admin panel — no code edits required per store.
 
 ## Features
 
-- **Multi-page storefront**
-  - `/` — Hero, category overview, seasonal favorites, and under-500 EGP edit
-  - `/shop` — Filterable catalog with category sidebar, search, in-stock toggle, and sorting
-  - `/collections` and `/collections/:slug` — Collection directory and dedicated category pages
-  - `/product/:id` — Product detail page with image gallery, fabric info, size/color selection, and related items
-  - `/checkout` — Cairo & Giza Cash-on-Delivery checkout with Egyptian mobile validation (`010` / `011` / `012` / `015`) and WhatsApp order confirmation
-  - `/about` — Brand overview, fabric guide, and sizing reference
-  - `/contact` — Delivery fees, free-delivery threshold, Instagram, and WhatsApp links
-- **Store admin dashboard** (private route)
+- **Full Brand Customization (via Admin → Theme & Events)**
+  - Change store name, subtitle/niche, Arabic/secondary name, currency, and social links
+  - Upload a custom logo image or pick from 6 built-in emblem styles (`Arabic Crest`, `Monogram`, `Shopping Bag`, `Heart`, `Star`, `Minimal`)
+  - Choose from 6 curated color palette presets or pick custom hex colors for every theme token
+  - Swap hero, promo banner, and about page photos + edit brand story copy
+- **Seasonal & Holiday Theme Toggles**
+  - **Ramadan (رمضان كريم):** Hanging fanoos lanterns, golden crescent badge, warm gold accents, and greeting banner
+  - **Eid al-Fitr (عيد الفطر):** Crescent & lanterns, champagne-gold & emerald confetti, and Eid greeting banner
+  - **Eid al-Adha (عيد الأضحى):** Festive lanterns, desert-gold & olive accents, and Eid greeting banner
+  - **Christmas:** Santa hat on the store logo, gentle snowfall overlay, and pine/crimson holiday accents
+  - **Halloween:** Witch hat on the store logo, floating bats, and autumn-plum accents
+- **Multi-page Storefront**
+  - `/` — Editorial hero, category showcase, featured favorites, and promo banner
+  - `/shop` — Filterable catalog with category sidebar, search, in-stock filter, and sorting
+  - `/collections` and `/collections/:slug` — Collections directory and individual category pages
+  - `/product/:id` — Product detail page with photo gallery, variants, sizing, and related items
+  - `/checkout` — Cash-on-Delivery checkout with Egyptian mobile validation (`010`/`011`/`012`/`015`) and mandatory WhatsApp order confirmation
+  - `/about` and `/contact` — Brand story, sizing/fabric guide, and live delivery info
+- **Store Admin Dashboard** (`/admin1672410` — configurable in `src/App.tsx`)
   - Passcode-protected login with rate limiting and HMAC-signed session tokens
-  - Add, edit, duplicate, toggle stock, and delete products and categories
-  - Browser-side image compression before uploading to Supabase Storage
-  - Automatic cleanup of unused product/category images from Supabase Storage on deletion
-  - Incoming order tracking (`new`, `confirmed`, `delivering`, `delivered`, `cancelled`)
-  - Editable store settings (tagline, announcement bar, Cairo/Giza delivery fees, free-delivery threshold, WhatsApp number, passcode)
+  - Full CRUD for products, categories, orders, and store settings
+  - Client-side image compression before uploading to Supabase Storage + automatic unused image cleanup on delete
 
 ## Tech Stack
 
 - **Frontend:** React 19, Vite, TypeScript, React Router, Tailwind CSS v4, Lucide Icons
-- **Backend:** Express 5 (runs standalone locally and as a Vercel Serverless Function in production)
-- **Database & Media:** Supabase Postgres + Supabase Storage (with automatic local JSON/disk fallback when Supabase env vars are absent)
+- **Backend:** Express 5 (standalone Node server locally, Vercel Serverless Function in production)
+- **Database & Storage:** Supabase Postgres + Supabase Storage (with automatic local JSON/disk fallback for local development)
 
-## Local Development
+## Quick Start (Use as Template)
+
+1. Click **Use this template** on GitHub (or clone this repo).
+2. Install dependencies and run locally:
 
 ```bash
 npm install
@@ -37,8 +47,6 @@ npm run dev
 
 - Frontend: `http://localhost:5173`
 - API server: `http://localhost:4000`
-
-Without `.env`, the backend automatically runs against a local JSON file (`server/data/store.json`) and local uploads folder (`server/uploads/`).
 
 ### Scripts
 
@@ -49,9 +57,15 @@ Without `.env`, the backend automatically runs against a local JSON file (`serve
 | `npm run start` | Run Express server directly (serves `dist/` if built) |
 | `npm run typecheck` | Run TypeScript type checking (`tsc --noEmit`) |
 
+## Supabase Setup
+
+1. Create a free project at [supabase.com](https://supabase.com).
+2. Run `supabase/schema.sql` in the Supabase SQL Editor to create `store_settings`, `categories`, `products`, and `orders`, enable Row Level Security, and create the `product-images` bucket.
+3. Initial demo catalog and settings seed automatically on the first request.
+
 ## Environment Variables
 
-Copy `.env.example` to `.env` for local Supabase testing, or configure these in Vercel **Project Settings → Environment Variables**:
+Copy `.env.example` to `.env` locally or add these in Vercel **Project Settings → Environment Variables**:
 
 ```env
 SUPABASE_URL=https://YOUR_PROJECT_ID.supabase.co
@@ -64,16 +78,10 @@ SESSION_SECRET=long-random-secret-string
 
 `SUPABASE_SERVICE_ROLE_KEY` is also supported in place of `SUPABASE_KEY` + service-user credentials.
 
-## Database Setup (Supabase)
-
-1. Create a Supabase project.
-2. Run `supabase/schema.sql` in the Supabase SQL Editor to create the tables (`store_settings`, `categories`, `products`, `orders`), enable Row Level Security, and create the public `product-images` bucket.
-3. Initial categories, products, and default settings seed automatically on the first API request.
-
 ## Deployment (Vercel)
 
-`vercel.json` routes `/api/*` to the Express serverless handler (`api/index.ts`) and rewrites all storefront routes to `index.html`.
+`vercel.json` routes `/api/*` to `api/index.ts` and rewrites all storefront routes to `index.html`.
 
-1. Connect the repository in Vercel (or run `vercel --prod`).
-2. Add the environment variables above in **Production** (and **Preview** if used).
-3. Deploy.
+1. Import your repo in Vercel (or run `npx vercel --prod`).
+2. Add the environment variables above.
+3. Open `/admin1672410` (or your chosen route in `src/App.tsx`), customize the store name, logo, colors, and products under **Theme & Events**, and go live.

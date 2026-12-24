@@ -8,6 +8,7 @@ export function HomePage() {
   const { settings, categories, products, categoryMap } = useStore();
   if (!settings) return null;
 
+  const theme = settings.theme;
   const featuredProducts = products.filter((p) => p.featured).slice(0, 4);
   const displayProducts =
     featuredProducts.length >= 4 ? featuredProducts : products.slice(0, 4);
@@ -15,29 +16,43 @@ export function HomePage() {
   return (
     <div>
       {/* Editorial Hero */}
-      <section className="bg-[#FDF5F6] border-b border-[#EFE0E4]">
+      <section
+        className="border-b"
+        style={{ backgroundColor: 'var(--brand-surface)', borderColor: 'var(--brand-border)' }}
+      >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-16 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           <div className="lg:col-span-5 space-y-5 text-center lg:text-left">
-            <p className="font-arabic text-2xl text-[#A65E6E]">{settings.arabicName}</p>
-            <h1 className="font-display text-4xl sm:text-5xl lg:text-[56px] font-semibold text-[#3F2B2F] leading-[1.08]">
+            {settings.arabicName && (
+              <p className="font-arabic text-2xl" style={{ color: 'var(--brand-primary)' }}>
+                {settings.arabicName}
+              </p>
+            )}
+            <h1
+              className="font-display text-4xl sm:text-5xl lg:text-[56px] font-semibold leading-[1.08]"
+              style={{ color: 'var(--brand-text)' }}
+            >
               {settings.tagline}
             </h1>
-            <p className="text-sm sm:text-base text-[#6E5359] leading-relaxed max-w-md mx-auto lg:mx-0">
-              {settings.subTagline}. Soft winter velvet, double-faced Heidi fleece, and everyday
-              cotton sets delivered across Cairo &amp; Giza.
+            <p
+              className="text-sm sm:text-base leading-relaxed max-w-md mx-auto lg:mx-0"
+              style={{ color: 'var(--brand-text-muted)' }}
+            >
+              {settings.subTagline}. {settings.deliveryNote}.
             </p>
 
             <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-2">
               <Link
                 to="/shop"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-[#A65E6E] hover:bg-[#8F4D5C] text-white text-sm font-medium transition"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-lg text-white text-sm font-medium transition hover:opacity-92"
+                style={{ backgroundColor: 'var(--brand-primary)' }}
               >
-                Shop All Homewear
+                Shop All
                 <ArrowRight className="w-4 h-4" />
               </Link>
               <Link
                 to="/collections"
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-white hover:bg-[#FCEEEF] border border-[#E6CCD3] text-[#7D4B57] text-sm font-medium transition"
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-white border text-sm font-medium transition hover:bg-[var(--brand-accent-light)]"
+                style={{ borderColor: 'var(--brand-border)', color: 'var(--brand-primary)' }}
               >
                 Browse Collections
               </Link>
@@ -45,22 +60,40 @@ export function HomePage() {
           </div>
 
           <div className="lg:col-span-7">
-            <div className="aspect-[16/10] rounded-2xl overflow-hidden bg-[#F5ECE8] border border-[#EED7DD]">
+            <div
+              className="aspect-[16/10] rounded-2xl overflow-hidden border"
+              style={{
+                backgroundColor: 'var(--brand-accent-light)',
+                borderColor: 'var(--brand-border)',
+              }}
+            >
               <img
-                src="https://fjuuxyjgkhlfskczohbv.supabase.co/storage/v1/object/public/product-images/hero-flatlay.jpg"
-                alt="Hawaa Homewear collection"
+                src={theme.heroImage}
+                alt={`${settings.storeName} collection`}
                 className="w-full h-full object-cover"
               />
             </div>
           </div>
         </div>
 
-        <div className="border-t border-[#EFE0E4] bg-white/70">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 grid grid-cols-2 md:grid-cols-4 gap-3 text-center text-xs text-[#785A60] font-medium">
+        <div
+          className="border-t bg-white/75"
+          style={{ borderColor: 'var(--brand-border)' }}
+        >
+          <div
+            className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 grid grid-cols-2 md:grid-cols-4 gap-3 text-center text-xs font-medium"
+            style={{ color: 'var(--brand-text-muted)' }}
+          >
             <div>Cairo &amp; Giza Delivery</div>
-            <div className="md:border-l border-[#EFE0E4]">Cash on Delivery</div>
-            <div className="md:border-l border-[#EFE0E4]">2–3 Working Days</div>
-            <div className="md:border-l border-[#EFE0E4]">Free Size &amp; Plus Size (85–120 kg)</div>
+            <div className="md:border-l" style={{ borderColor: 'var(--brand-border)' }}>
+              Cash on Delivery
+            </div>
+            <div className="md:border-l" style={{ borderColor: 'var(--brand-border)' }}>
+              2–3 Working Days
+            </div>
+            <div className="md:border-l" style={{ borderColor: 'var(--brand-border)' }}>
+              Free Size &amp; Plus Size
+            </div>
           </div>
         </div>
       </section>
@@ -69,16 +102,23 @@ export function HomePage() {
       <section className="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 pt-14 pb-8">
         <div className="flex items-end justify-between gap-4 mb-6">
           <div>
-            <p className="text-[11px] uppercase tracking-[0.22em] text-[#A65E6E] font-semibold">
+            <p
+              className="text-[11px] uppercase tracking-[0.22em] font-semibold"
+              style={{ color: 'var(--brand-primary)' }}
+            >
               Collections
             </p>
-            <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[#3F2B2F] mt-0.5">
+            <h2
+              className="font-display text-3xl sm:text-4xl font-semibold mt-0.5"
+              style={{ color: 'var(--brand-text)' }}
+            >
               Shop by Category
             </h2>
           </div>
           <Link
             to="/collections"
-            className="text-xs font-semibold uppercase tracking-wider text-[#A65E6E] hover:text-[#3F2B2F] inline-flex items-center gap-1"
+            className="text-xs font-semibold uppercase tracking-wider hover:opacity-80 inline-flex items-center gap-1"
+            style={{ color: 'var(--brand-primary)' }}
           >
             All Collections
             <ArrowRight className="w-3.5 h-3.5" />
@@ -92,23 +132,35 @@ export function HomePage() {
               <Link
                 key={cat.id}
                 to={`/collections/${cat.slug}`}
-                className="group text-left rounded-xl overflow-hidden bg-white border border-[#EFE0E4] hover:border-[#D7AEBA] transition"
+                className="group text-left rounded-xl overflow-hidden bg-white border transition hover:shadow-xs"
+                style={{ borderColor: 'var(--brand-border)' }}
               >
-                <div className="aspect-square overflow-hidden bg-[#F9F3F0]">
+                <div
+                  className="aspect-square overflow-hidden"
+                  style={{ backgroundColor: 'var(--brand-surface)' }}
+                >
                   <img
-                    src={cat.image || 'https://fjuuxyjgkhlfskczohbv.supabase.co/storage/v1/object/public/product-images/pajama-teddy.jpg'}
+                    src={cat.image || theme.heroImage}
                     alt={cat.name}
                     className="w-full h-full object-cover group-hover:scale-104 transition duration-500"
                   />
                 </div>
                 <div className="p-3">
-                  <h3 className="font-medium text-sm text-[#3F2B2F] leading-snug">{cat.name}</h3>
+                  <h3
+                    className="font-medium text-sm leading-snug"
+                    style={{ color: 'var(--brand-text)' }}
+                  >
+                    {cat.name}
+                  </h3>
                   {cat.arabicName && (
-                    <p className="font-arabic text-sm text-[#9C6270] leading-tight mt-0.5">
+                    <p
+                      className="font-arabic text-sm leading-tight mt-0.5"
+                      style={{ color: 'var(--brand-primary)' }}
+                    >
                       {cat.arabicName}
                     </p>
                   )}
-                  <p className="text-[11px] text-[#9A7E84] mt-1">
+                  <p className="text-[11px] mt-1" style={{ color: 'var(--brand-text-muted)' }}>
                     {count} {count === 1 ? 'piece' : 'pieces'}
                   </p>
                 </div>
@@ -122,16 +174,23 @@ export function HomePage() {
       <section className="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-10">
         <div className="flex items-end justify-between gap-4 mb-6">
           <div>
-            <p className="text-[11px] uppercase tracking-[0.22em] text-[#A65E6E] font-semibold">
+            <p
+              className="text-[11px] uppercase tracking-[0.22em] font-semibold"
+              style={{ color: 'var(--brand-primary)' }}
+            >
               Selected Pieces
             </p>
-            <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[#3F2B2F] mt-0.5">
+            <h2
+              className="font-display text-3xl sm:text-4xl font-semibold mt-0.5"
+              style={{ color: 'var(--brand-text)' }}
+            >
               Season Favorites
             </h2>
           </div>
           <Link
             to="/shop"
-            className="text-xs font-semibold uppercase tracking-wider text-[#A65E6E] hover:text-[#3F2B2F] inline-flex items-center gap-1"
+            className="text-xs font-semibold uppercase tracking-wider hover:opacity-80 inline-flex items-center gap-1"
+            style={{ color: 'var(--brand-primary)' }}
           >
             View All ({products.length})
             <ArrowRight className="w-3.5 h-3.5" />
@@ -150,68 +209,100 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* Editorial Under 500 EGP Split Banner */}
+      {/* Editorial Promo Split Banner */}
       <section className="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-10 pb-16">
-        <div className="rounded-2xl bg-[#FDF5F6] border border-[#EFE0E4] overflow-hidden grid grid-cols-1 md:grid-cols-12 items-center">
+        <div
+          className="rounded-2xl border overflow-hidden grid grid-cols-1 md:grid-cols-12 items-center"
+          style={{ backgroundColor: 'var(--brand-surface)', borderColor: 'var(--brand-border)' }}
+        >
           <div className="md:col-span-7 p-8 sm:p-12 space-y-4">
-            <p className="text-[11px] uppercase tracking-[0.22em] text-[#A65E6E] font-semibold">
+            <p
+              className="text-[11px] uppercase tracking-[0.22em] font-semibold"
+              style={{ color: 'var(--brand-primary)' }}
+            >
               Everyday Edit
             </p>
-            <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[#3F2B2F] leading-tight">
-              Homewear Sets Under 500 {settings.currency}
+            <h2
+              className="font-display text-3xl sm:text-4xl font-semibold leading-tight"
+              style={{ color: 'var(--brand-text)' }}
+            >
+              Favorites Under 500 {settings.currency}
             </h2>
-            <p className="text-sm text-[#6E5359] leading-relaxed max-w-lg">
-              Explore our signature velvet, double-faced Heidi fleece, and cotton-lycra two-piece
-              sets priced under 500 {settings.currency}.
+            <p
+              className="text-sm leading-relaxed max-w-lg"
+              style={{ color: 'var(--brand-text-muted)' }}
+            >
+              Explore our signature seasonal picks priced under 500 {settings.currency}.
             </p>
             <div className="pt-1 flex flex-wrap gap-3">
               <Link
                 to="/shop?filter=under-500"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#3F2B2F] hover:bg-[#2B1D20] text-white text-xs uppercase tracking-wider font-semibold transition"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-white text-xs uppercase tracking-wider font-semibold transition hover:opacity-92"
+                style={{ backgroundColor: 'var(--brand-text)' }}
               >
                 Shop Under 500 {settings.currency}
                 <ArrowRight className="w-3.5 h-3.5" />
               </Link>
               <Link
                 to="/about"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-white hover:bg-[#FCEEEF] border border-[#E7CFD6] text-xs uppercase tracking-wider font-semibold text-[#7D4B57] transition"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-white border text-xs uppercase tracking-wider font-semibold transition hover:bg-[var(--brand-accent-light)]"
+                style={{ borderColor: 'var(--brand-border)', color: 'var(--brand-primary)' }}
               >
-                Fabric &amp; Sizing Guide
+                About {settings.storeName}
               </Link>
             </div>
           </div>
 
-          <div className="md:col-span-5 h-64 md:h-full bg-[#F5ECE8]">
+          <div
+            className="md:col-span-5 h-64 md:h-full"
+            style={{ backgroundColor: 'var(--brand-accent-light)' }}
+          >
             <img
-              src="https://fjuuxyjgkhlfskczohbv.supabase.co/storage/v1/object/public/product-images/pajama-bows.jpg"
-              alt="Ribbon Print Heidi Fleece Set"
+              src={theme.promoImage}
+              alt={`${settings.storeName} featured`}
               className="w-full h-full object-cover"
             />
           </div>
         </div>
       </section>
 
-      {/* Brief Brand Strip */}
-      <section className="border-t border-[#EFE0E4] bg-white">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-14 text-center space-y-3">
-          <p className="font-arabic text-2xl text-[#A65E6E]">{settings.arabicName}</p>
-          <p className="text-sm text-[#6E5359] max-w-xl mx-auto leading-relaxed">
-            Follow {settings.instagramHandle} on Instagram for new seasonal drops, restocks, and
-            styling flat-lays.
-          </p>
-          <div className="pt-1">
-            <a
-              href={settings.instagramUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg border border-[#E2BEC7] bg-[#FFFCFA] hover:bg-[#FCEEEF] text-xs uppercase tracking-wider font-semibold text-[#7D4B57] transition"
+      {/* Brief Social Strip */}
+      {settings.instagramUrl && (
+        <section
+          className="border-t bg-white"
+          style={{ borderColor: 'var(--brand-border)' }}
+        >
+          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-14 text-center space-y-3">
+            {settings.arabicName && (
+              <p className="font-arabic text-2xl" style={{ color: 'var(--brand-primary)' }}>
+                {settings.arabicName}
+              </p>
+            )}
+            <p
+              className="text-sm max-w-xl mx-auto leading-relaxed"
+              style={{ color: 'var(--brand-text-muted)' }}
             >
-              <InstagramIcon className="w-4 h-4" />
-              {settings.instagramHandle}
-            </a>
+              Follow {settings.instagramHandle} on Instagram for new seasonal drops and restocks.
+            </p>
+            <div className="pt-1">
+              <a
+                href={settings.instagramUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg border text-xs uppercase tracking-wider font-semibold transition hover:bg-[var(--brand-accent-light)]"
+                style={{
+                  backgroundColor: 'var(--brand-bg)',
+                  borderColor: 'var(--brand-border)',
+                  color: 'var(--brand-primary)',
+                }}
+              >
+                <InstagramIcon className="w-4 h-4" />
+                {settings.instagramHandle}
+              </a>
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
     </div>
   );
 }

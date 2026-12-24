@@ -9,6 +9,7 @@ import {
   Lock,
   LogOut,
   Package,
+  Palette,
   Pencil,
   Phone,
   Plus,
@@ -22,8 +23,10 @@ import { api, getAdminToken, setAdminToken } from '../lib/api';
 import { HawaaLogo } from '../components/HawaaLogo';
 import { ProductFormModal } from '../components/admin/ProductFormModal';
 import { CategoryFormModal } from '../components/admin/CategoryFormModal';
+import { ThemeSettingsPanel } from '../components/admin/ThemeSettingsPanel';
+import { mergeThemeConfig } from '../lib/theme';
 
-type AdminTab = 'overview' | 'products' | 'categories' | 'orders' | 'settings';
+type AdminTab = 'overview' | 'products' | 'categories' | 'orders' | 'appearance' | 'settings';
 
 const ORDER_STATUS_STYLES: Record<OrderStatus, { label: string; bg: string; text: string }> = {
   new: { label: 'New', bg: 'bg-[#FCEEEF]', text: 'text-[#9A495C]' },
@@ -69,8 +72,12 @@ export function AdminDashboard() {
     setLoading(true);
     try {
       const data = await api.getAdminDashboard();
-      setSettings(data.settings);
-      setSettingsDraft(data.settings);
+      const normalizedSettings = {
+        ...data.settings,
+        theme: mergeThemeConfig(data.settings.theme),
+      };
+      setSettings(normalizedSettings);
+      setSettingsDraft(normalizedSettings);
       setCategories(data.categories);
       setProducts(data.products);
       setOrders(data.orders);
@@ -254,6 +261,7 @@ export function AdminDashboard() {
     { id: 'products', label: 'Products', icon: Package, badge: products.length },
     { id: 'categories', label: 'Categories', icon: FolderOpen, badge: categories.length },
     { id: 'orders', label: 'Orders', icon: ShoppingBag, badge: newOrdersCount || undefined },
+    { id: 'appearance', label: 'Theme & Events', icon: Palette },
     { id: 'settings', label: 'Settings', icon: Settings },
   ];
 
@@ -269,7 +277,15 @@ export function AdminDashboard() {
       <aside className="lg:w-64 bg-white border-b lg:border-b-0 lg:border-r border-[#EFE0E4] flex flex-col shrink-0">
         <div className="p-5 flex items-center justify-between lg:border-b border-[#F2E3E7]">
           <Link to="/">
-            <HawaaLogo size="sm" />
+            <HawaaLogo
+              size="sm"
+              storeName={settings?.storeName}
+              arabicName={settings?.arabicName}
+              subtitle={settings?.theme?.storeSubtitle}
+              logoUrl={settings?.theme?.logoUrl}
+              iconStyle={settings?.theme?.logoIconStyle}
+              seasonalTheme={settings?.theme?.seasonalTheme}
+            />
           </Link>
           <span className="px-2 py-0.5 rounded bg-[#FCEEEF] text-[10px] font-semibold uppercase tracking-wider text-[#9A5262]">
             Admin
@@ -336,6 +352,7 @@ export function AdminDashboard() {
               {tab === 'products' && 'Products'}
               {tab === 'categories' && 'Categories'}
               {tab === 'orders' && 'Orders'}
+              {tab === 'appearance' && 'Theme, Branding & Events'}
               {tab === 'settings' && 'Store Settings'}
             </h1>
             <p className="text-xs text-[#876C72] mt-0.5">
@@ -343,7 +360,8 @@ export function AdminDashboard() {
               {tab === 'products' && 'Add new items, upload photos, adjust pricing, or update stock.'}
               {tab === 'categories' && 'Manage store categories and collection cover photos.'}
               {tab === 'orders' && 'Review Cairo & Giza orders and update delivery progress.'}
-              {tab === 'settings' && 'Update store details, delivery fees, WhatsApp, and passcode.'}
+              {tab === 'appearance' && 'Customize store name, logo, color palette, banners, and seasonal event themes.'}
+              {tab === 'settings' && 'Update store details, delivery fees, currency, social links, and passcode.'}
             </p>
           </div>
 
@@ -855,6 +873,15 @@ export function AdminDashboard() {
               </div>
             )}
 
+            {tab === 'appearance' && settingsDraft && (
+              <ThemeSettingsPanel
+                draft={settingsDraft}
+                saving={savingSettings}
+                onChange={setSettingsDraft}
+                onSave={handleSaveSettings}
+              />
+            )}
+
             {tab === 'settings' && settingsDraft && (
               <form
                 onSubmit={handleSaveSettings}
@@ -952,6 +979,61 @@ export function AdminDashboard() {
                       className="w-full px-3.5 py-2.5 rounded-lg border border-[#E8D5DA] text-sm focus:outline-none focus:border-[#A65E6E]"
                     />
                   </div>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                  <div>
+                    <label className="block text-xs font-medium text-[#664D52] mb-1.5">
+                      Currency
+                    </label>
+                    <input
+                      value={settingsDraft.currency}
+                      onChange={(e) =>
+                        setSettingsDraft({ ...settingsDraft, currency: e.target.value })
+                      }
+                      placeholder="EGP"
+                      className="w-full px-3.5 py-2.5 rounded-lg border border-[#E8D5DA] text-sm focus:outline-none focus:border-[#A65E6E]"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-medium text-[#664D52] mb-1.5">
+                      Instagram Handle
+                    </label>
+                    <input
+                      value={settingsDraft.instagramHandle}
+                      onChange={(e) =>
+                        setSettingsDraft({ ...settingsDraft, instagramHandle: e.target.value })
+                      }
+                      placeholder="@your_store"
+                      className="w-full px-3.5 py-2.5 rounded-lg border border-[#E8D5DA] text-sm focus:outline-none focus:border-[#A65E6E]"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-medium text-[#664D52] mb-1.5">
+                      Instagram URL
+                    </label>
+                    <input
+                      value={settingsDraft.instagramUrl}
+                      onChange={(e) =>
+                        setSettingsDraft({ ...settingsDraft, instagramUrl: e.target.value })
+                      }
+                      placeholder="https://instagram.com/..."
+                      className="w-full px-3.5 py-2.5 rounded-lg border border-[#E8D5DA] text-sm focus:outline-none focus:border-[#A65E6E]"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label className="block text-xs font-medium text-[#664D52] mb-1.5">
+                    Delivery Note
+                  </label>
+                  <input
+                    value={settingsDraft.deliveryNote}
+                    onChange={(e) =>
+                      setSettingsDraft({ ...settingsDraft, deliveryNote: e.target.value })
+                    }
+                    className="w-full px-3.5 py-2.5 rounded-lg border border-[#E8D5DA] text-sm focus:outline-none focus:border-[#A65E6E]"
+                  />
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">

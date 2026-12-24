@@ -60,6 +60,40 @@ export interface Order {
   createdAt: string;
 }
 
+export type SeasonalEventTheme =
+  | 'none'
+  | 'christmas'
+  | 'halloween'
+  | 'ramadan'
+  | 'eid-fitr'
+  | 'eid-adha';
+
+export type LogoIconStyle = 'crest' | 'monogram' | 'bag' | 'heart' | 'star' | 'minimal';
+
+export interface ThemePalette {
+  primary: string;
+  primaryHover: string;
+  background: string;
+  surface: string;
+  accentLight: string;
+  border: string;
+  text: string;
+  textMuted: string;
+}
+
+export interface StoreThemeConfig {
+  storeSubtitle: string;
+  logoUrl: string;
+  logoIconStyle: LogoIconStyle;
+  heroImage: string;
+  promoImage: string;
+  aboutImage: string;
+  aboutText: string;
+  palette: ThemePalette;
+  seasonalTheme: SeasonalEventTheme;
+  showSeasonalBanner: boolean;
+}
+
 export interface StoreSettings {
   storeName: string;
   arabicName: string;
@@ -75,6 +109,7 @@ export interface StoreSettings {
   instagramUrl: string;
   whatsappNumber: string;
   adminPin: string;
+  theme: StoreThemeConfig;
 }
 
 export interface StoreDatabase {

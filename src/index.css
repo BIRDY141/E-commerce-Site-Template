@@ -1,9 +1,25 @@
 @import "tailwindcss";
 
 @layer base {
+  :root {
+    --brand-primary: #A65E6E;
+    --brand-primary-hover: #8F4D5C;
+    --brand-bg: #FFFCFA;
+    --brand-surface: #FDF5F6;
+    --brand-accent-light: #FCEEEF;
+    --brand-border: #EFE0E4;
+    --brand-text: #3F2B2F;
+    --brand-text-muted: #6E5359;
+  }
+
   html {
     scroll-behavior: smooth;
     font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  body {
+    background-color: var(--brand-bg);
+    color: var(--brand-text);
   }
 }
 
@@ -13,4 +29,106 @@
 
 .font-arabic {
   font-family: 'Amiri', Georgia, serif;
+}
+
+@keyframes snowfall {
+  0% {
+    transform: translate3d(0, -10vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.85;
+  }
+  85% {
+    opacity: 0.75;
+  }
+  100% {
+    transform: translate3d(28px, 105vh, 0) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+@keyframes lanternSway {
+  0%, 100% {
+    transform: rotate(-3.5deg);
+  }
+  50% {
+    transform: rotate(3.5deg);
+  }
+}
+
+@keyframes starTwinkle {
+  0%, 100% {
+    opacity: 0.25;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.15);
+  }
+}
+
+@keyframes batGlide {
+  0% {
+    transform: translate3d(-10vw, 0, 0) scale(0.9);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.45;
+  }
+  50% {
+    transform: translate3d(50vw, -18px, 0) scale(1);
+    opacity: 0.4;
+  }
+  88% {
+    opacity: 0.35;
+  }
+  100% {
+    transform: translate3d(110vw, 8px, 0) scale(0.85);
+    opacity: 0;
+  }
+}
+
+@keyframes confettiDrift {
+  0% {
+    transform: translate3d(0, -8vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.7;
+  }
+  85% {
+    opacity: 0.6;
+  }
+  100% {
+    transform: translate3d(-24px, 105vh, 0) rotate(540deg);
+    opacity: 0;
+  }
+}
+
+.animate-snowfall {
+  animation-name: snowfall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+.animate-lantern {
+  transform-origin: top center;
+  animation: lanternSway 4.2s ease-in-out infinite;
+}
+
+.animate-twinkle {
+  animation: starTwinkle 2.8s ease-in-out infinite;
+}
+
+.animate-bat {
+  animation-name: batGlide;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+.animate-confetti {
+  animation-name: confettiDrift;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
 }

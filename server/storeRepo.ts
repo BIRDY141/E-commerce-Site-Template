@@ -11,8 +11,10 @@ import type {
   ProductColor,
   StoreDatabase,
   StoreSettings,
+  StoreThemeConfig,
 } from '../src/types';
 import { initialStoreData } from './seed.js';
+import { mergeThemeConfig } from '../src/lib/theme.js';
 
 try {
   process.loadEnvFile?.();
@@ -141,6 +143,7 @@ function rowToSettings(row: Record<string, unknown>): StoreSettings {
     instagramUrl: String(row.instagram_url ?? 'https://www.instagram.com/hawaa_homewear'),
     whatsappNumber: String(row.whatsapp_number ?? ''),
     adminPin: String(row.admin_pin ?? process.env.ADMIN_PIN ?? '1234'),
+    theme: mergeThemeConfig(row.theme_config as Partial<StoreThemeConfig> | undefined),
   };
 }
 
@@ -161,6 +164,7 @@ function settingsToRow(s: StoreSettings) {
     instagram_url: s.instagramUrl,
     whatsapp_number: s.whatsappNumber,
     admin_pin: s.adminPin,
+    theme_config: mergeThemeConfig(s.theme),
   };
 }
 
@@ -361,7 +365,8 @@ export const storeRepo = {
   async getSettings(): Promise<StoreSettings> {
     const supabase = await getAuthedSupabase();
     if (!supabase) {
-      return readLocalDb().settings;
+      const local = readLocalDb().settings;
+      return { ...local, theme: mergeThemeConfig(local.theme) };
     }
     await ensureSupabaseSeeded(supabase);
     const { data, error } = await supabase
@@ -383,7 +388,7 @@ export const storeRepo = {
       const db = readLocalDb();
       const { adminPin: _pin, ...publicSettings } = db.settings;
       return {
-        settings: publicSettings,
+        settings: { ...publicSettings, theme: mergeThemeConfig(publicSettings.theme) },
         categories: [...db.categories].sort((a, b) => a.sortOrder - b.sortOrder),
         products: [...db.products].sort(
           (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime(),
@@ -414,7 +419,7 @@ export const storeRepo = {
     if (!supabase) {
       const db = readLocalDb();
       return {
-        settings: db.settings,
+        settings: { ...db.settings, theme: mergeThemeConfig(db.settings.theme) },
         categories: [...db.categories].sort((a, b) => a.sortOrder - b.sortOrder),
         products: [...db.products].sort(
           (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime(),
@@ -822,6 +827,14 @@ export const storeRepo = {
         incoming.freeDeliveryThreshold ?? current.freeDeliveryThreshold,
       ),
       adminPin: incoming.adminPin?.trim() ? incoming.adminPin.trim() : current.adminPin,
+      theme: mergeThemeConfig({
+        ...current.theme,
+        ...(incoming.theme || {}),
+        palette: {
+          ...current.theme.palette,
+          ...(incoming.theme?.palette || {}),
+        },
+      }),
     };
 
     if (!supabase) {

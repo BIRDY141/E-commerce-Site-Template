@@ -16,7 +16,8 @@ create table if not exists public.store_settings (
   instagram_handle text not null default '@hawaa_homewear',
   instagram_url text not null default 'https://www.instagram.com/hawaa_homewear',
   whatsapp_number text not null default '',
-  admin_pin text not null default '1234'
+  admin_pin text not null default '1234',
+  theme_config jsonb not null default '{}'::jsonb
 );
 
 create table if not exists public.categories (
